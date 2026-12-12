@@ -80,9 +80,31 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     override fun onResume() {
         super.onResume()
         populateHomeScreen(false)
+        updateNowReadingLine()
         viewModel.isOlauncherDefault()
         if (prefs.showStatusBar) showStatusBar()
         else hideStatusBar()
+    }
+
+    private fun updateNowReadingLine() {
+        val sp = requireContext().getSharedPreferences(app.olauncher.NowReadingReceiver.PREFS_NAME, Context.MODE_PRIVATE)
+        val title = sp.getString(app.olauncher.NowReadingReceiver.KEY_TITLE, "").orEmpty()
+        val pct = kotlin.math.round(sp.getFloat(app.olauncher.NowReadingReceiver.KEY_PERCENT, 0f) * 100f).toInt()
+        binding.nowReadingLine?.text = if (title.isNotBlank()) {
+            "Now reading: $title · $pct%"
+        } else {
+            "Open Encyclopedia"
+        }
+        binding.nowReadingLine?.setOnClickListener {
+            val pm = requireContext().packageManager
+            val launch = pm.getLaunchIntentForPackage("io.github.arcanite24.encyclopedia.debug")
+                ?: pm.getLaunchIntentForPackage("io.github.arcanite24.encyclopedia")
+            if (launch != null) {
+                startActivity(launch)
+            } else {
+                requireContext().showToast("Encyclopedia not installed")
+            }
+        }
     }
 
     override fun onClick(view: View) {

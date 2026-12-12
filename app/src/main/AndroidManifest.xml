@@ -77,6 +77,14 @@
         </activity>
 
         <receiver
+            android:name=".NowReadingReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="io.github.arcanite24.encyclopedia.NOW_READING" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
             android:name=".listener.DeviceAdmin"
             android:exported="false"
             android:permission="android.permission.BIND_DEVICE_ADMIN">

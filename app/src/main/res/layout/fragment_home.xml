@@ -4,7 +4,7 @@
     android:id="@+id/mainLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:animateLayoutChanges="true"
+    android:animateLayoutChanges="false"
     android:orientation="vertical"
     tools:context=".ui.HomeFragment">
 
@@ -54,6 +54,20 @@
             android:paddingHorizontal="3dp"
             android:textSize="@dimen/date_size"
             tools:text="Thu, 30 Dec" />
+
+        <TextView
+            android:id="@+id/nowReadingLine"
+            style="@style/TextDefault"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingHorizontal="3dp"
+            android:paddingVertical="4dp"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            tools:text="Now reading: The Fires of December · 14%" />
     </LinearLayout>
 
     <!-- Screen time-->
